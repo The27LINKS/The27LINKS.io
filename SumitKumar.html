@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- Inline SVG Favicon (Eliminates favicon.ico 404 Console Error) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230077B5'/%3E%3Cstop offset='100%25' stop-color='%2300D2FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23030712' font-family='monospace' font-weight='800' font-size='28'%3ESK%3C/text%3E%3C/svg%3E" />
+
   <!-- Primary SEO Meta Tags (Priority 1: Sumit Kumar Engineer | Priority 2: Sumit Kumar Jammu) -->
   <title>Sumit Kumar — Engineer | Jammu, India | AI/ML, Full-Stack &amp; IoT (Robert Storm)</title>
   <meta name="title" content="Sumit Kumar — Engineer | Jammu, India | AI/ML, Full-Stack & IoT (Robert Storm)" />
@@ -115,7 +118,7 @@
         ],
         "sameAs": [
           "https://github.com/Er-Sumit-Kumar",
-          "https://www.linkedin.com/in/er-sumit-kumar",
+          "https://www.linkedin.com/in/sumit-kumar-664318232",
           "https://x.com/The27links",
           "https://www.instagram.com/iamthesumitkumar/",
           "https://the27links.in"
@@ -128,9 +131,9 @@
   <style>
     :root {
       --bg-void: #050914;
-      --bg-elevated: rgba(12, 19, 36, 0.78);
-      --bg-card: rgba(15, 24, 46, 0.65);
-      --bg-card-hover: rgba(20, 33, 61, 0.88);
+      --bg-elevated: rgba(12, 19, 36, 0.82);
+      --bg-card: rgba(15, 24, 46, 0.68);
+      --bg-card-hover: rgba(20, 33, 61, 0.9);
       --border-subtle: rgba(148, 163, 184, 0.14);
       --border-glow: rgba(0, 210, 255, 0.45);
       --cyan: #00d2ff;
@@ -138,7 +141,7 @@
       --emerald: #10b981;
       --text-primary: #f1f5f9;
       --text-secondary: #94a3b8;
-      --text-dim: #64748b;
+      --text-dim: #7b8ba1;
       --max-w: 1140px;
       --radius-lg: 18px;
       --radius-md: 12px;
@@ -180,9 +183,9 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(5, 9, 20, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(5, 9, 20, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -333,15 +336,19 @@
       margin-bottom: 0.9rem;
     }
 
+    /* Layout-contained typing row (Zero CLS) */
     .typing-row {
       font-size: 1.18rem;
       font-weight: 600;
       color: var(--text-primary);
-      min-height: 1.9rem;
+      height: 2rem;
+      line-height: 2rem;
       display: flex;
       align-items: center;
       gap: 0.35rem;
       margin-bottom: 1.15rem;
+      overflow: hidden;
+      contain: layout style;
     }
 
     .typing-prefix {
@@ -356,6 +363,7 @@
       height: 1.15em;
       background: var(--cyan);
       animation: blink 0.85s infinite;
+      will-change: opacity;
     }
 
     .hero-desc {
@@ -414,7 +422,7 @@
       gap: 1.15rem;
       font-family: var(--font-mono);
       font-size: 0.8rem;
-      color: var(--text-dim);
+      color: var(--text-secondary);
     }
 
     /* Architectural Portrait Frame */
@@ -494,7 +502,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 220px;
+      height: 210px;
       pointer-events: none;
       z-index: 2;
     }
@@ -622,7 +630,8 @@
       box-shadow: 0 10px 26px rgba(0, 119, 181, 0.24);
     }
 
-    .stack-item img {
+    .stack-item img,
+    .stack-item svg {
       width: 44px;
       height: 44px;
       object-fit: contain;
@@ -713,7 +722,7 @@
       color: #bae6fd;
     }
 
-    /* Footer with Binary Water Ocean at Bottom */
+    /* Footer with Binary Water Ocean */
     .footer-shell {
       position: relative;
       margin-top: 3rem;
@@ -770,10 +779,10 @@
       color: var(--cyan);
     }
 
-    .social-pill img {
+    .social-pill svg {
       width: 20px;
       height: 20px;
-      object-fit: contain;
+      flex-shrink: 0;
     }
 
     .copyright {
@@ -782,11 +791,12 @@
       padding-top: 1.25rem;
       font-family: var(--font-mono);
       font-size: 0.8rem;
-      color: rgba(226, 232, 240, 0.82);
+      color: rgba(226, 232, 240, 0.88);
     }
 
     .copyright a {
       color: var(--cyan);
+      text-decoration: underline;
     }
 
     /* Scroll Reveal */
@@ -860,7 +870,7 @@
   <header class="navbar">
     <nav class="nav-container" aria-label="Primary Navigation">
       <a href="#top" class="nav-brand">
-        <span class="brand-mark">SK</span>
+        <span class="brand-mark" aria-hidden="true">SK</span>
         Sumit Kumar <small>// Robert Storm</small>
       </a>
       <button class="mobile-btn" id="mobileBtn" aria-expanded="false" aria-controls="navMenu">MENU</button>
@@ -887,8 +897,8 @@
         <p class="hero-subline">Engineer · Jammu, India · Founder of The27LINKS (Robert Storm)</p>
 
         <div class="typing-row" aria-live="polite">
-          <span class="typing-prefix">&gt;_</span>
-          <span id="typingTarget"></span><span class="typing-cursor" aria-hidden="true"></span>
+          <span class="typing-prefix" aria-hidden="true">&gt;_</span>
+          <span id="typingTarget">Full Stack Developer</span><span class="typing-cursor" aria-hidden="true"></span>
         </div>
 
         <p class="hero-desc">
@@ -906,7 +916,13 @@
         <div class="hero-meta">
           <span>📍 Jammu, J&amp;K, India</span>
           <span>🎓 B.Tech CSE (AI &amp; ML)</span>
-          <img src="https://komarev.com/ghpvc/?username=Er-Sumit-Kumar&label=Views&color=0077B5&style=flat-square" alt="Profile Views" height="20" loading="lazy" />
+          <img
+            src="https://komarev.com/ghpvc/?username=Er-Sumit-Kumar&label=Views&color=0077B5&style=flat-square"
+            alt="Profile Views"
+            width="73"
+            height="20"
+            loading="lazy"
+          />
         </div>
       </div>
 
@@ -916,10 +932,11 @@
             src="https://the27links.in/sumit-kumar-engineer-jammu.webp"
             alt="Sumit Kumar, AI/ML and Full-Stack Engineer from Jammu, India (Robert Storm)"
             title="Sumit Kumar — Engineer, Jammu"
-            width="1200"
-            height="1200"
+            width="800"
+            height="800"
             loading="eager"
             fetchpriority="high"
+            decoding="async"
           />
           <figcaption class="portrait-bar">
             <span><strong>Er. Sumit Kumar</strong></span>
@@ -978,6 +995,8 @@
             <img
               src="https://github-readme-streak-stats.herokuapp.com/?user=Er-Sumit-Kumar&theme=tokyonight&hide_border=true&background=0F182E"
               alt="Sumit Kumar GitHub Contribution Streak"
+              width="495"
+              height="195"
               loading="lazy"
             />
           </a>
@@ -993,16 +1012,23 @@
       </div>
 
       <div class="stack-grid">
-        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" loading="lazy" /><span>Python</span></div>
-        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++" loading="lazy" /><span>C++</span></div>
-        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy" /><span>JavaScript</span></div>
-        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" loading="lazy" /><span>HTML5</span></div>
-        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" loading="lazy" /><span>CSS3</span></div>
-        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy" /><span>MySQL</span></div>
-        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" loading="lazy" /><span>PostgreSQL</span></div>
-        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" loading="lazy" /><span>Git</span></div>
-        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" alt="Android" loading="lazy" /><span>Android</span></div>
-        <div class="stack-item"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Kali-dragon-icon.svg" alt="Kali Linux" loading="lazy" /><span>Kali Linux</span></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" width="44" height="44" loading="lazy" /><span>Python</span></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="" width="44" height="44" loading="lazy" /><span>C++</span></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" width="44" height="44" loading="lazy" /><span>JavaScript</span></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" width="44" height="44" loading="lazy" /><span>HTML5</span></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" width="44" height="44" loading="lazy" /><span>CSS3</span></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" width="44" height="44" loading="lazy" /><span>MySQL</span></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" width="44" height="44" loading="lazy" /><span>PostgreSQL</span></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="44" height="44" loading="lazy" /><span>Git</span></div>
+        <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" alt="" width="44" height="44" loading="lazy" /><span>Android</span></div>
+        <!-- Inline SVG for Kali Linux (Eliminates Wikimedia Cookie) -->
+        <div class="stack-item">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="rgba(54,123,240,0.14)" stroke="#367BF0" stroke-width="2"/>
+            <path d="M18 44C24 38 30 34 40 34C36 28 31 24 23 22C31 20 39 22 46 28C43 22 39 18 33 16C42 16 49 21 51 29C47 30 44 33 43 37C46 38 49 41 49 45C42 42 35 42 28 45C24 47 21 47 18 44Z" fill="#367BF0"/>
+          </svg>
+          <span>Kali Linux</span>
+        </div>
       </div>
     </section>
 
@@ -1099,7 +1125,7 @@
     </section>
   </main>
 
-  <!-- Footer with Binary Water Ocean -->
+  <!-- Footer with Zero-Cookie Inline SVG Socials & Binary Water Ocean -->
   <footer id="connect" class="footer-shell">
     <div class="footer-inner">
       <p class="kicker">04 // Connect</p>
@@ -1109,28 +1135,39 @@
       </p>
 
       <div class="social-row">
-        <a class="social-pill" href="https://www.linkedin.com/in/er-sumit-kumar" target="_blank" rel="noopener">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" /> LinkedIn
+        <a class="social-pill" href="https://www.linkedin.com/in/sumit-kumar-664318232" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          LinkedIn
         </a>
+
         <a class="social-pill" href="https://github.com/Er-Sumit-Kumar" target="_blank" rel="noopener">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" style="filter: invert(1);" alt="GitHub" /> GitHub
+          <svg viewBox="0 0 24 24" fill="#f1f5f9" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          GitHub
         </a>
+
         <a class="social-pill" href="https://x.com/The27links" target="_blank" rel="noopener">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg" alt="X" /> X / Twitter
+          <svg viewBox="0 0 24 24" fill="#f1f5f9" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          X / Twitter
         </a>
+
         <a class="social-pill" href="https://www.instagram.com/iamthesumitkumar/" target="_blank" rel="noopener">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" alt="Instagram" /> Instagram
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
         </a>
+
         <a class="social-pill" href="mailto:sumittkumarr1729@gmail.com">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Android_Email_8.1_Icon.png" alt="Email" /> Email
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Email
         </a>
+
         <a class="social-pill" href="https://the27links.in" target="_blank" rel="noopener">
-          <img src="https://raw.githubusercontent.com/The27LINKS/Data/refs/heads/main/Images/PNG/the27links.png" alt="The27LINKS" /> The27LINKS
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0077B5"/><text x="12" y="16" text-anchor="middle" fill="#fff" font-family="monospace" font-weight="800" font-size="11">27</text></svg>
+          The27LINKS
         </a>
       </div>
 
       <div class="copyright">
-        &copy; <span id="year"></span> <strong>Sumit Kumar (Robert Storm)</strong> — Engineer, Jammu, India · Founder, <a href="https://the27links.in">The27LINKS</a>
+        &copy; <span id="year">2026</span> <strong>Sumit Kumar (Robert Storm)</strong> — Engineer, Jammu, India · Founder, <a href="https://the27links.in">The27LINKS</a>
       </div>
     </div>
 
@@ -1151,7 +1188,7 @@
       mobileBtn.setAttribute("aria-expanded", String(open));
     });
 
-    // Typing Animation
+    // Typing Animation (Starts with first role already rendered to avoid CLS)
     const roles = [
       "Full Stack Developer",
       "B.Tech CSE (AI & ML) Engineer",
@@ -1159,27 +1196,27 @@
       "Founder of The27LINKS"
     ];
     const typingTarget = document.getElementById("typingTarget");
-    let rIdx = 0, cIdx = 0, deleting = false;
+    let rIdx = 0, cIdx = roles[0].length, deleting = true;
 
     function runTypewriter() {
       const text = roles[rIdx];
       typingTarget.textContent = text.slice(0, cIdx);
       if (!deleting && cIdx < text.length) {
         cIdx++;
-        setTimeout(runTypewriter, 70);
+        setTimeout(runTypewriter, 75);
       } else if (!deleting && cIdx === text.length) {
         deleting = true;
-        setTimeout(runTypewriter, 1350);
+        setTimeout(runTypewriter, 1500);
       } else if (deleting && cIdx > 0) {
         cIdx--;
-        setTimeout(runTypewriter, 38);
+        setTimeout(runTypewriter, 40);
       } else {
         deleting = false;
         rIdx = (rIdx + 1) % roles.length;
-        setTimeout(runTypewriter, 280);
+        setTimeout(runTypewriter, 300);
       }
     }
-    runTypewriter();
+    setTimeout(runTypewriter, 1600);
 
     // Scroll Reveal
     const revealObs = new IntersectionObserver(
@@ -1195,9 +1232,9 @@
     );
     document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
 
-    // ===============================================================
-    // Fluid Binary-as-Water Wave Engine (3 Overlapping Water Layers)
-    // ===============================================================
+    // =========================================================================
+    // Deferred 30fps Fluid Binary-as-Water Wave Engine (Zero Main-Thread Lag)
+    // =========================================================================
     function initBinaryWaterWaves(canvasId) {
       const canvas = document.getElementById(canvasId);
       if (!canvas) return;
@@ -1206,60 +1243,60 @@
       const binaryBits = ["0", "1", "1", "0", "0", "1", "1", "0"];
       const codeDrops = ["0", "1", "0", "1", "0x27", "1", "0", "AI", "0", "1", "ESP32", "1", "0", "def", "0", "1"];
 
-      // 3 distinct water layers (back swell, mid current, front crest)
+      const isMobile = window.innerWidth < 680;
       const layers = [
         {
           yRatio: 0.42,
-          amp1: 18, freq1: 0.0045, speed1: 0.012,
-          amp2: 8,  freq2: 0.0110, speed2: -0.018,
+          amp1: 18, freq1: 0.0045, speed1: 0.018,
+          amp2: 8,  freq2: 0.0110, speed2: -0.024,
           phase1: 0.4, phase2: 1.2,
           waterTop: "rgba(0, 74, 128, 0.28)",
           waterBottom: "rgba(5, 9, 20, 0.72)",
           crestColor: "rgba(56, 189, 248, 0.35)",
           bitColor: "rgba(125, 211, 252, 0.26)",
           fontSize: 11,
-          colGap: 20,
-          rowGap: 16,
-          driftSpeed: 0.35,
+          colGap: isMobile ? 28 : 22,
+          rowGap: isMobile ? 20 : 16,
+          driftSpeed: 0.5,
           tokens: binaryBits
         },
         {
           yRatio: 0.54,
-          amp1: 22, freq1: 0.0058, speed1: -0.018,
-          amp2: 10, freq2: 0.0135, speed2: 0.022,
+          amp1: 22, freq1: 0.0058, speed1: -0.025,
+          amp2: 10, freq2: 0.0135, speed2: 0.030,
           phase1: 2.3, phase2: 0.5,
           waterTop: "rgba(0, 119, 181, 0.34)",
           waterBottom: "rgba(4, 16, 36, 0.84)",
           crestColor: "rgba(0, 210, 255, 0.65)",
           bitColor: "rgba(0, 210, 255, 0.48)",
           fontSize: 12,
-          colGap: 26,
-          rowGap: 18,
-          driftSpeed: -0.55,
+          colGap: isMobile ? 36 : 28,
+          rowGap: isMobile ? 22 : 18,
+          driftSpeed: -0.75,
           tokens: codeDrops
         },
         {
           yRatio: 0.68,
-          amp1: 15, freq1: 0.0075, speed1: 0.024,
-          amp2: 7,  freq2: 0.0160, speed2: -0.026,
+          amp1: 15, freq1: 0.0075, speed1: 0.034,
+          amp2: 7,  freq2: 0.0160, speed2: -0.036,
           phase1: 4.1, phase2: 2.8,
           waterTop: "rgba(0, 168, 232, 0.26)",
           waterBottom: "rgba(5, 9, 20, 0.96)",
           crestColor: "rgba(186, 230, 253, 0.85)",
           bitColor: "rgba(186, 230, 253, 0.65)",
           fontSize: 11,
-          colGap: 18,
-          rowGap: 15,
-          driftSpeed: 0.75,
+          colGap: isMobile ? 24 : 20,
+          rowGap: isMobile ? 19 : 16,
+          driftSpeed: 1.0,
           tokens: binaryBits
         }
       ];
 
-      let width = 0, height = 0, visible = true, animId = null, tick = 0;
+      let width = 0, height = 0, visible = true, animId = null, tick = 0, lastFrame = 0;
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         const rect = canvas.getBoundingClientRect();
         width = rect.width;
         height = rect.height;
@@ -1276,7 +1313,14 @@
         );
       }
 
-      function render() {
+      function render(now) {
+        if (visible && !prefersReduced) {
+          animId = requestAnimationFrame(render);
+        }
+        // Throttle to ~30fps to cut mobile CPU load in half
+        if (now && now - lastFrame < 33) return;
+        lastFrame = now || 0;
+
         ctx.clearRect(0, 0, width, height);
         if (!prefersReduced) tick++;
 
@@ -1286,24 +1330,22 @@
             layer.phase2 += layer.speed2;
           }
 
-          // Build the fluid water polygon
           ctx.save();
           ctx.beginPath();
           ctx.moveTo(0, height);
-          for (let x = 0; x <= width; x += 6) {
+          for (let x = 0; x <= width; x += 10) {
             ctx.lineTo(x, waveY(layer, x));
           }
           ctx.lineTo(width, height);
           ctx.closePath();
 
-          // 1. Fill translucent deep-ocean gradient
           const grad = ctx.createLinearGradient(0, height * layer.yRatio - 30, 0, height);
           grad.addColorStop(0, layer.waterTop);
           grad.addColorStop(1, layer.waterBottom);
           ctx.fillStyle = grad;
           ctx.fill();
 
-          // 2. Clip inside the water shape and fill the volume with flowing binary
+          // Clip binary droplets inside the water volume
           ctx.clip();
           ctx.font = `600 ${layer.fontSize}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
           ctx.fillStyle = layer.bitColor;
@@ -1319,13 +1361,9 @@
 
             for (let y = startY; y < height + layer.rowGap; y += layer.rowGap) {
               if (y < surfaceY + 4) continue;
-
-              // Subtle vertical wave bobbing for each binary droplet
               const bob = Math.sin(x * 0.02 + y * 0.05 + layer.phase1) * 2.5;
-              const hash = Math.abs((col * 13 + Math.floor(y / layer.rowGap) * 7 + lIdx * 5));
+              const hash = Math.abs(col * 13 + Math.floor(y / layer.rowGap) * 7 + lIdx * 5);
               const token = layer.tokens[hash % layer.tokens.length];
-
-              // Brighter near the water surface (foam/light refraction), dimmer in deep water
               const depthRatio = Math.min(1, (y - surfaceY) / (height - surfaceY + 1));
               ctx.globalAlpha = Math.max(0.15, 1 - depthRatio * 0.72);
               ctx.fillText(token, x, y + bob);
@@ -1333,25 +1371,19 @@
           }
           ctx.restore();
 
-          // 3. Crisp glowing water-crest highlight along the top edge
+          // Glowing water-surface crest
           ctx.save();
           ctx.beginPath();
-          for (let x = 0; x <= width; x += 6) {
+          for (let x = 0; x <= width; x += 10) {
             const y = waveY(layer, x);
             if (x === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
           ctx.strokeStyle = layer.crestColor;
           ctx.lineWidth = lIdx === 2 ? 1.8 : 1.2;
-          ctx.shadowColor = "rgba(0, 210, 255, 0.55)";
-          ctx.shadowBlur = lIdx === 2 ? 10 : 4;
           ctx.stroke();
           ctx.restore();
         });
-
-        if (visible && !prefersReduced) {
-          animId = requestAnimationFrame(render);
-        }
       }
 
       resize();
@@ -1360,7 +1392,7 @@
       const visObs = new IntersectionObserver((entries) => {
         visible = entries[0].isIntersecting;
         if (visible && !animId && !prefersReduced) {
-          render();
+          animId = requestAnimationFrame(render);
         } else if (!visible && animId) {
           cancelAnimationFrame(animId);
           animId = null;
@@ -1368,11 +1400,16 @@
       });
       visObs.observe(canvas);
 
-      render();
+      render(0);
     }
 
-    initBinaryWaterWaves("heroWaterCanvas");
-    initBinaryWaterWaves("footerWaterCanvas");
+    // Defer canvas boot until after LCP & First Paint so TBT drops to ~0ms
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        initBinaryWaterWaves("heroWaterCanvas");
+        initBinaryWaterWaves("footerWaterCanvas");
+      }, 350);
+    });
   </script>
 </body>
 </html>
