@@ -131,9 +131,9 @@
   <style>
     :root {
       --bg-void: #050914;
-      --bg-elevated: rgba(12, 19, 36, 0.82);
-      --bg-card: rgba(15, 24, 46, 0.68);
-      --bg-card-hover: rgba(20, 33, 61, 0.9);
+      --bg-elevated: rgba(12, 19, 36, 0.85);
+      --bg-card: rgba(15, 24, 46, 0.82);
+      --bg-card-hover: rgba(20, 33, 61, 0.94);
       --border-subtle: rgba(148, 163, 184, 0.14);
       --border-glow: rgba(0, 210, 255, 0.45);
       --cyan: #00d2ff;
@@ -178,14 +178,12 @@
       text-decoration: none;
     }
 
-    /* Sticky Glass Navigation */
+    /* Sticky Navigation */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(5, 9, 20, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(5, 9, 20, 0.92);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -403,10 +401,9 @@
     }
 
     .btn-ghost {
-      background: var(--bg-card);
+      background: rgba(15, 24, 46, 0.88);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
-      backdrop-filter: blur(8px);
     }
 
     .btn-ghost:hover {
@@ -482,7 +479,7 @@
       margin-top: 10px;
       padding: 0.45rem 0.65rem;
       border-radius: 10px;
-      background: rgba(5, 9, 20, 0.72);
+      background: rgba(5, 9, 20, 0.78);
       border: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-between;
@@ -555,7 +552,6 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 1.6rem;
-      backdrop-filter: blur(10px);
       transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
 
@@ -1021,7 +1017,7 @@
         <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" width="44" height="44" loading="lazy" /><span>PostgreSQL</span></div>
         <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="44" height="44" loading="lazy" /><span>Git</span></div>
         <div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" alt="" width="44" height="44" loading="lazy" /><span>Android</span></div>
-        <!-- Inline SVG for Kali Linux (Eliminates Wikimedia Cookie) -->
+        <!-- Inline SVG for Kali Linux -->
         <div class="stack-item">
           <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <rect width="64" height="64" rx="14" fill="rgba(54,123,240,0.14)" stroke="#367BF0" stroke-width="2"/>
@@ -1317,7 +1313,6 @@
         if (visible && !prefersReduced) {
           animId = requestAnimationFrame(render);
         }
-        // Throttle to ~30fps to cut mobile CPU load in half
         if (now && now - lastFrame < 33) return;
         lastFrame = now || 0;
 
@@ -1403,12 +1398,20 @@
       render(0);
     }
 
-    // Defer canvas boot until after LCP & First Paint so TBT drops to ~0ms
+    // Boot waves after initial load + idle window so TBT stays 0ms
+    const bootWaves = () => {
+      initBinaryWaterWaves("heroWaterCanvas");
+      initBinaryWaterWaves("footerWaterCanvas");
+    };
+
     window.addEventListener("load", () => {
       setTimeout(() => {
-        initBinaryWaterWaves("heroWaterCanvas");
-        initBinaryWaterWaves("footerWaterCanvas");
-      }, 350);
+        if ("requestIdleCallback" in window) {
+          requestIdleCallback(bootWaves, { timeout: 2000 });
+        } else {
+          bootWaves();
+        }
+      }, 1200);
     });
   </script>
 </body>
